@@ -18,23 +18,25 @@
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-:root { 
-  --background-color: #000000; /* Background color for the entire website, including individual sections */
-  --default-color: #fafafa; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #ffffff; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #27a776; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #1a1a1a; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+/* Opción: Verde Cazador (#1F4131) sobre Blanco Marfil */
+:root {
+  --background-color: #fcfcfc; /* Un blanco casi puro pero cálido, muy limpio */
+  --default-color: #555555;    /* Gris neutro para textos, elegante y legible */
+  --heading-color: #1a1a1a;    /* Negro suave para títulos */
+  --accent-color: #1F4131;     /* TU COLOR: Verde Cazador profundo. Serio y con carácter. */
+  --surface-color: #ffffff;    /* Blanco puro para tarjetas */
+  --contrast-color: #ffffff;   /* Texto blanco. Sobre este verde oscuro se lee perfecto. */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+/* Nav Menu Colors - Ajustado para #1F4131 */
 :root {
-  --nav-color: rgba(255, 255, 255, 0.5);  /* The default color of the main navmenu links */
-  --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #1a1a1a; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #1a1a1a; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: rgba(255, 255, 255, 0.5); /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #ffffff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #666666;         /* Gris medio para los enlaces en reposo */
+  --nav-hover-color: #1F4131;   /* Tu verde al pasar el mouse (se oscurece, muy elegante) */
+  --nav-mobile-background-color: #ffffff;
+  --nav-dropdown-background-color: #ffffff;
+  --nav-dropdown-color: #555555;
+  --nav-dropdown-hover-color: #1F4131;
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
@@ -152,7 +154,9 @@ h6 {
 }
 
 .header .logo {
-  line-height: 1;
+  line-height: 1; /* Resetea la altura de línea */
+  display: flex;
+  align-items: center; /* Centrado vertical estricto */
 }
 
 .header .logo img {
@@ -165,11 +169,23 @@ h6 {
   margin: 0;
   font-weight: 400;
   color: var(--heading-color);
+  font-family: "MuseoModerno", sans-serif;
+  letter-spacing: -1px;
+  line-height: 0.8; /* Reduce esto ligeramente si sientes que el texto "flota" muy arriba */
+  padding-top: 4px; /* Un pequeño empujón hacia abajo para alinear visualmente con el menú */
 }
 
 .header .logo i {
   font-size: 28px;
   margin-right: 6px;
+}
+
+.header .logo .logo-icon {
+  font-size: 32px;
+  margin-right: 8px;
+  font-weight: 700;
+  color: var(--accent-color);
+  font-family: "MuseoModerno", sans-serif;
 }
 
 .header .header-social-links {
@@ -229,6 +245,10 @@ h6 {
 @media (min-width: 1200px) {
   .navmenu {
     padding: 0;
+    margin-left: 160px;
+    height: 100%;
+    display: flex;
+    align-items: center;
   }
 
   .navmenu ul {
@@ -237,6 +257,8 @@ h6 {
     display: flex;
     list-style: none;
     align-items: center;
+    position: relative;
+    top: 3px;
   }
 
   .navmenu li {
@@ -246,7 +268,7 @@ h6 {
   .navmenu a,
   .navmenu a:focus {
     color: var(--nav-color);
-    padding: 18px 15px;
+    padding: 10px 15px;
     font-size: 14px;
     font-family: var(--nav-font);
     font-weight: 400;
@@ -1389,4 +1411,22 @@ section,
 --------------------------------------------------------------*/
 .starter-section {
   /* Add your styles here */
+}
+
+/* --- Ajuste para Slider de Beisbol --- */
+
+/* 1. Asigna una clase específica a tu slider para no romper otros (como testimonios) */
+.beisbol-slider .swiper-slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;     /* Fuerza la proporción 1024x768 automáticamente */
+  object-fit: cover;       /* LA CLAVE: Recorta lo que sobra sin deformar la foto */
+  object-position: center; /* Centra el recorte (puedes cambiar a 'top' si cortas cabezas) */
+  border-radius: 8px;      /* Opcional: para que se vea más moderno */
+}
+
+/* Opcional: Ajuste para móviles para que no queden muy altas */
+@media (max-width: 768px) {
+  .beisbol-slider .swiper-slide img {
+    aspect-ratio: 3 / 2; /* Un poco más rectangular en celulares */
+  }
 }
